@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mi-portafolio
+    env: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: build
+    branch: main
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=31536000
+    redirects:
+      - type: rewrite
+        source: /*
+        destination: /index.html
